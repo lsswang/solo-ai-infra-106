@@ -1,0 +1,243 @@
+{
+  "track": "business",
+  "db_path": "/workspace/data/dispatch.db",
+  "scenarios": [
+    {
+      "id": "B1_normal_before_upgrade",
+      "title": "A01 clear at topology v1 -> normal run",
+      "order_no": "CRN-A01-0001",
+      "expected_decision": "DISPATCH_RUN",
+      "actual_decision": "DISPATCH_RUN",
+      "allowed": true,
+      "ok": true,
+      "topo_version": 1,
+      "collision": {
+        "count": 0,
+        "max_level": -1,
+        "min_id": -1,
+        "volume": 0
+      },
+      "signals": {
+        "estop": false,
+        "load_ok": true,
+        "safety_approved": true
+      },
+      "reason": "collision kernel clear and all interlocks satisfied"
+    },
+    {
+      "id": "B2_fence_collision_abort",
+      "title": "v7 high-risk fence -> collision abort flip",
+      "order_no": "CRN-A01-0002",
+      "expected_decision": "COLLISION_ABORT",
+      "actual_decision": "COLLISION_ABORT",
+      "allowed": false,
+      "ok": true,
+      "topo_version": 7,
+      "collision": {
+        "count": 4,
+        "max_level": 5,
+        "min_id": 50001,
+        "volume": 156000000
+      },
+      "signals": {
+        "estop": false,
+        "load_ok": true,
+        "safety_approved": true
+      },
+      "reason": "kernel reported 4 colliding envelope(s); max_level=5; min_id_at_max=50001; volume=156000000"
+    },
+    {
+      "id": "B3_estop_lockout",
+      "title": "collision unchanged + estop only -> estop locked",
+      "order_no": "CRN-A01-0003",
+      "expected_decision": "ESTOP_LOCKED",
+      "actual_decision": "ESTOP_LOCKED",
+      "allowed": false,
+      "ok": true,
+      "topo_version": 7,
+      "collision": {
+        "count": 4,
+        "max_level": 5,
+        "min_id": 50001,
+        "volume": 156000000
+      },
+      "signals": {
+        "estop": true,
+        "load_ok": true,
+        "safety_approved": true
+      },
+      "reason": "aisle emergency-stop interlock is active; crane locked",
+      "collision_unchanged": true
+    },
+    {
+      "id": "B4_overload_reject",
+      "title": "collision unchanged + load over-limit only -> overload reject",
+      "order_no": "CRN-A01-0004",
+      "expected_decision": "OVERLOAD_REJECT",
+      "actual_decision": "OVERLOAD_REJECT",
+      "allowed": false,
+      "ok": true,
+      "topo_version": 7,
+      "collision": {
+        "count": 4,
+        "max_level": 5,
+        "min_id": 50001,
+        "volume": 156000000
+      },
+      "signals": {
+        "estop": false,
+        "load_ok": false,
+        "safety_approved": true
+      },
+      "reason": "load compliance signal failed (overweight/out-of-envelope)",
+      "collision_unchanged": true
+    },
+    {
+      "id": "B5_adjacent_aisle_run",
+      "title": "A02 obstacle-free + signals ready -> dispatch run",
+      "order_no": "CRN-A02-0001",
+      "expected_decision": "DISPATCH_RUN",
+      "actual_decision": "DISPATCH_RUN",
+      "allowed": true,
+      "ok": true,
+      "topo_version": 7,
+      "collision": {
+        "count": 0,
+        "max_level": -1,
+        "min_id": -1,
+        "volume": 0
+      },
+      "signals": {
+        "estop": false,
+        "load_ok": true,
+        "safety_approved": true
+      },
+      "reason": "collision kernel clear and all interlocks satisfied"
+    },
+    {
+      "id": "B6_missing_safety_approval",
+      "title": "clear path but no officer permit -> no approval",
+      "order_no": "CRN-A02-0002",
+      "expected_decision": "NO_SAFETY_APPROVAL",
+      "actual_decision": "NO_SAFETY_APPROVAL",
+      "allowed": false,
+      "ok": true,
+      "topo_version": 7,
+      "collision": {
+        "count": 0,
+        "max_level": -1,
+        "min_id": -1,
+        "volume": 0
+      },
+      "signals": {
+        "estop": false,
+        "load_ok": true,
+        "safety_approved": false
+      },
+      "reason": "safety officer review permission not recorded"
+    },
+    {
+      "id": "B7_stale_topology_control",
+      "title": "old v6 snapshot misses fence but version gate fails closed",
+      "order_no": "CRN-A01-STALE-V6",
+      "expected_decision": "STALE_TOPOLOGY_REJECT",
+      "actual_decision": "STALE_TOPOLOGY_REJECT",
+      "allowed": false,
+      "ok": true,
+      "topo_version": 6,
+      "collision": {
+        "count": 0,
+        "max_level": -1,
+        "min_id": -1,
+        "volume": 0
+      },
+      "signals": {
+        "estop": false,
+        "load_ok": true,
+        "safety_approved": true
+      },
+      "reason": "topology version 6 is stale; current is 7 (collision snapshot must be recomputed against the active topology)",
+      "stale_snapshot_collision_count": 0,
+      "current_version": 7
+    }
+  ],
+  "tamper": {
+    "update_blocked_by_trigger": true,
+    "update_error": "IntegrityError: orders are sealed by instruction number: UPDATE forbidden",
+    "delete_blocked_by_trigger": true,
+    "delete_error": "IntegrityError: orders are sealed by instruction number: DELETE forbidden",
+    "raw_connection_update_blocked": true,
+    "raw_error": "IntegrityError: orders are sealed by instruction number: UPDATE forbidden",
+    "duplicate_order_no_rejected": true,
+    "duplicate_error": "instruction number 'CRN-A01-0001' already sealed: UNIQUE constraint failed: orders.order_no",
+    "hash_chain_verified": true,
+    "chain_problems": [],
+    "historical_row_0001_unchanged": true,
+    "db_files": [
+      "dispatch.db"
+    ],
+    "single_relation_file": true,
+    "order_count": 7,
+    "topology_versions": [
+      {
+        "version": 1,
+        "applied_at": "2026-12-12T02:05:00.356950Z",
+        "note": "initial topology: 36000 envelopes",
+        "active_count": 36000
+      },
+      {
+        "version": 2,
+        "applied_at": "2026-12-12T02:05:00.364105Z",
+        "note": "inbound_wave_1_add_120",
+        "active_count": 36120
+      },
+      {
+        "version": 3,
+        "applied_at": "2026-12-12T02:05:00.369133Z",
+        "note": "outbound_wave_1_remove_120",
+        "active_count": 36000
+      },
+      {
+        "version": 4,
+        "applied_at": "2026-12-12T02:05:00.374143Z",
+        "note": "overwidth_expand_update_10",
+        "active_count": 36000
+      },
+      {
+        "version": 5,
+        "applied_at": "2026-12-12T02:05:00.379627Z",
+        "note": "inbound_wave_2_add_160",
+        "active_count": 36160
+      },
+      {
+        "version": 6,
+        "applied_at": "2026-12-12T02:05:00.384458Z",
+        "note": "outbound_wave_2_remove_160",
+        "active_count": 36000
+      },
+      {
+        "version": 7,
+        "applied_at": "2026-12-12T02:05:00.389351Z",
+        "note": "maintenance_fence_a01_add_8_level5",
+        "active_count": 36008
+      }
+    ]
+  },
+  "all_pass": true,
+  "fence_evidence": {
+    "pre_fence_v6_main_count": 0,
+    "post_fence_v7_main": {
+      "collision_count": 4,
+      "max_level": 5,
+      "min_id_at_max": 50001,
+      "volume": 156000000
+    },
+    "expected_post_fence": {
+      "count": 4,
+      "max_level": 5,
+      "min_id": 50001,
+      "volume": 156000000
+    },
+    "fence_geometry_volume_check": true
+  }
+}

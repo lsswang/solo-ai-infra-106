@@ -1,0 +1,332 @@
+{
+  "track": "precision",
+  "checks": [
+    {
+      "name": "native_cpp_selftest",
+      "ok": true,
+      "detail": "we_selftest rc=0"
+    },
+    {
+      "name": "initial_load_36000",
+      "ok": true,
+      "detail": "count=36000 version=1"
+    },
+    {
+      "name": "round_1_inbound_wave_1_add_120",
+      "ok": true,
+      "detail": "v=2 count=36120/36120 dump=exact oracle_mismatch=0"
+    },
+    {
+      "name": "round_2_outbound_wave_1_remove_120",
+      "ok": true,
+      "detail": "v=3 count=36000/36000 dump=exact oracle_mismatch=0"
+    },
+    {
+      "name": "round_3_overwidth_expand_update_10",
+      "ok": true,
+      "detail": "v=4 count=36000/36000 dump=exact oracle_mismatch=0"
+    },
+    {
+      "name": "round_4_inbound_wave_2_add_160",
+      "ok": true,
+      "detail": "v=5 count=36160/36160 dump=exact oracle_mismatch=0"
+    },
+    {
+      "name": "round_5_outbound_wave_2_remove_160",
+      "ok": true,
+      "detail": "v=6 count=36000/36000 dump=exact oracle_mismatch=0"
+    },
+    {
+      "name": "round_6_maintenance_fence_a01_add_8_",
+      "ok": true,
+      "detail": "v=7 count=36008/36008 dump=exact oracle_mismatch=0"
+    },
+    {
+      "name": "round_7_inbound_wave_3_add_90",
+      "ok": true,
+      "detail": "v=8 count=36098/36098 dump=exact oracle_mismatch=0"
+    },
+    {
+      "name": "round_8_outbound_wave_3_remove_90_pl",
+      "ok": true,
+      "detail": "v=9 count=36008/36008 dump=exact oracle_mismatch=0"
+    },
+    {
+      "name": "P2_eight_round_add_delete_no_residue",
+      "ok": true,
+      "detail": "all dumps exactly equal Python expected active sets",
+      "rounds": [
+        {
+          "round": 1,
+          "name": "inbound_wave_1_add_120",
+          "version": 2,
+          "engine_count": 36120,
+          "expected_count": 36120,
+          "dump_exact_match": true,
+          "field_diffs": 0,
+          "oracle_queries": 16,
+          "oracle_mismatches": 0
+        },
+        {
+          "round": 2,
+          "name": "outbound_wave_1_remove_120",
+          "version": 3,
+          "engine_count": 36000,
+          "expected_count": 36000,
+          "dump_exact_match": true,
+          "field_diffs": 0,
+          "oracle_queries": 16,
+          "oracle_mismatches": 0
+        },
+        {
+          "round": 3,
+          "name": "overwidth_expand_update_10",
+          "version": 4,
+          "engine_count": 36000,
+          "expected_count": 36000,
+          "dump_exact_match": true,
+          "field_diffs": 0,
+          "oracle_queries": 16,
+          "oracle_mismatches": 0
+        },
+        {
+          "round": 4,
+          "name": "inbound_wave_2_add_160",
+          "version": 5,
+          "engine_count": 36160,
+          "expected_count": 36160,
+          "dump_exact_match": true,
+          "field_diffs": 0,
+          "oracle_queries": 16,
+          "oracle_mismatches": 0
+        },
+        {
+          "round": 5,
+          "name": "outbound_wave_2_remove_160",
+          "version": 6,
+          "engine_count": 36000,
+          "expected_count": 36000,
+          "dump_exact_match": true,
+          "field_diffs": 0,
+          "oracle_queries": 16,
+          "oracle_mismatches": 0
+        },
+        {
+          "round": 6,
+          "name": "maintenance_fence_a01_add_8_level5",
+          "version": 7,
+          "engine_count": 36008,
+          "expected_count": 36008,
+          "dump_exact_match": true,
+          "field_diffs": 0,
+          "oracle_queries": 16,
+          "oracle_mismatches": 0
+        },
+        {
+          "round": 7,
+          "name": "inbound_wave_3_add_90",
+          "version": 8,
+          "engine_count": 36098,
+          "expected_count": 36098,
+          "dump_exact_match": true,
+          "field_diffs": 0,
+          "oracle_queries": 16,
+          "oracle_mismatches": 0
+        },
+        {
+          "round": 8,
+          "name": "outbound_wave_3_remove_90_plus_overwidth_5",
+          "version": 9,
+          "engine_count": 36008,
+          "expected_count": 36008,
+          "dump_exact_match": true,
+          "field_diffs": 0,
+          "oracle_queries": 16,
+          "oracle_mismatches": 0
+        }
+      ]
+    },
+    {
+      "name": "P3_per_round_python_oracle",
+      "ok": true,
+      "detail": "128 round-query comparisons",
+      "mismatches": []
+    },
+    {
+      "name": "final_active_count_36008",
+      "ok": true,
+      "detail": "final=36008"
+    },
+    {
+      "name": "P4_edge_contact_plane_face",
+      "ok": true,
+      "detail": "4 cases vs oracle+hard+reverse"
+    },
+    {
+      "name": "P4_edge_nested_envelopes",
+      "ok": true,
+      "detail": "2 cases vs oracle+hard+reverse"
+    },
+    {
+      "name": "P4_edge_empty_aisle",
+      "ok": true,
+      "detail": "1 cases vs oracle+hard+reverse"
+    },
+    {
+      "name": "P4_edge_int128_overflow_positive_P3",
+      "ok": true,
+      "detail": "1 cases vs oracle+hard+reverse"
+    },
+    {
+      "name": "P4_edge_int128_overflow_symmetric_2P_cubed",
+      "ok": true,
+      "detail": "1 cases vs oracle+hard+reverse"
+    },
+    {
+      "name": "P4_zero_volume_plane_nested_overflow",
+      "ok": true,
+      "detail": "contact volume 0 still counted; P^3 exact in 128-bit"
+    },
+    {
+      "name": "P5_full_14k_forward_vs_reverse_query_view",
+      "ok": true,
+      "detail": "mismatches=0 fwd_batch_ms=18.97 rev_batch_ms=18.39"
+    },
+    {
+      "name": "P5b_final_state_curated_python_oracle_160",
+      "ok": true,
+      "detail": "queries=160 mismatches=0",
+      "mismatches": []
+    },
+    {
+      "name": "P6_obstacle_slice_orientations_full_14k",
+      "ok": true,
+      "detail": "reverse_soa:mismatch=0; aos_matrix:mismatch=0; reverse_aos_matrix:mismatch=0"
+    }
+  ],
+  "all_pass": true,
+  "rounds": [
+    {
+      "round": 1,
+      "name": "inbound_wave_1_add_120",
+      "version": 2,
+      "engine_count": 36120,
+      "expected_count": 36120,
+      "dump_exact_match": true,
+      "field_diffs": 0,
+      "oracle_queries": 16,
+      "oracle_mismatches": 0
+    },
+    {
+      "round": 2,
+      "name": "outbound_wave_1_remove_120",
+      "version": 3,
+      "engine_count": 36000,
+      "expected_count": 36000,
+      "dump_exact_match": true,
+      "field_diffs": 0,
+      "oracle_queries": 16,
+      "oracle_mismatches": 0
+    },
+    {
+      "round": 3,
+      "name": "overwidth_expand_update_10",
+      "version": 4,
+      "engine_count": 36000,
+      "expected_count": 36000,
+      "dump_exact_match": true,
+      "field_diffs": 0,
+      "oracle_queries": 16,
+      "oracle_mismatches": 0
+    },
+    {
+      "round": 4,
+      "name": "inbound_wave_2_add_160",
+      "version": 5,
+      "engine_count": 36160,
+      "expected_count": 36160,
+      "dump_exact_match": true,
+      "field_diffs": 0,
+      "oracle_queries": 16,
+      "oracle_mismatches": 0
+    },
+    {
+      "round": 5,
+      "name": "outbound_wave_2_remove_160",
+      "version": 6,
+      "engine_count": 36000,
+      "expected_count": 36000,
+      "dump_exact_match": true,
+      "field_diffs": 0,
+      "oracle_queries": 16,
+      "oracle_mismatches": 0
+    },
+    {
+      "round": 6,
+      "name": "maintenance_fence_a01_add_8_level5",
+      "version": 7,
+      "engine_count": 36008,
+      "expected_count": 36008,
+      "dump_exact_match": true,
+      "field_diffs": 0,
+      "oracle_queries": 16,
+      "oracle_mismatches": 0
+    },
+    {
+      "round": 7,
+      "name": "inbound_wave_3_add_90",
+      "version": 8,
+      "engine_count": 36098,
+      "expected_count": 36098,
+      "dump_exact_match": true,
+      "field_diffs": 0,
+      "oracle_queries": 16,
+      "oracle_mismatches": 0
+    },
+    {
+      "round": 8,
+      "name": "outbound_wave_3_remove_90_plus_overwidth_5",
+      "version": 9,
+      "engine_count": 36008,
+      "expected_count": 36008,
+      "dump_exact_match": true,
+      "field_diffs": 0,
+      "oracle_queries": 16,
+      "oracle_mismatches": 0
+    }
+  ],
+  "edge_worlds": [
+    {
+      "world": "contact_plane_face",
+      "cases": 4,
+      "ok": true
+    },
+    {
+      "world": "nested_envelopes",
+      "cases": 2,
+      "ok": true
+    },
+    {
+      "world": "empty_aisle",
+      "cases": 1,
+      "ok": true
+    },
+    {
+      "world": "int128_overflow_positive_P3",
+      "cases": 1,
+      "ok": true
+    },
+    {
+      "world": "int128_overflow_symmetric_2P_cubed",
+      "cases": 1,
+      "ok": true
+    }
+  ],
+  "dual_view": {
+    "queries": 14000,
+    "forward_batch_wall_ms": 18.973,
+    "reverse_batch_wall_ms": 18.394,
+    "view_mismatches": 0
+  },
+  "elapsed_s": 0.932
+}

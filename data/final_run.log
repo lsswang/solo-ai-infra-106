@@ -1,0 +1,148 @@
+################################################################
+# Step 1/3: cold compile
+################################################################
+[build] compiler: g++ (Debian 12.2.0-14+deb12u1) 12.2.0
+[build] compiling src/engine.cpp -> build/libwengine.so
+[build] compiling src/cli.cpp -> build/wengine_cli
+[build] artifacts:
+    75K build/libwengine.so
+    76K build/wengine_cli
+[build] native self test:
+== wengine built-in self test ==
+  [PASS] random BVH==brute (3000 queries x 4000 boxes)
+  [PASS] face/plane contact counted with zero volume -- count=1 lv=5 id=2 vol=0
+  [PASS] zero-thickness query on box face
+  [PASS] nested envelopes exact cumulative volume -- count=2 lv=4 id=2 vol=1001000000 (expect 1001000000)
+  [PASS] empty aisle/void returns zero
+  [PASS] 128-bit volume defeats int64 multiply overflow -- exact=27000000000000000000000000000 vol_hi=1463672932 vol_lo=15779916469803941888 naive_i64=-2666827603905609728 (negative => wrapped)
+  [PASS] reverse negative-stride load matches forward
+== self test OK (0 failures) ==
+[build] cold compile+link wall time: 1.308s; meta -> data/build_meta.json
+[build] OK
+
+################################################################
+# Step 2/3: Python unit/semantics tests
+################################################################
+test_struct_sizes (test_semantics.TestAbiLayout.test_struct_sizes) ... ok
+test_empty_void (test_semantics.TestClosedIntervalSemantics.test_empty_void) ... ok
+test_face_contact_counts_but_zero_volume (test_semantics.TestClosedIntervalSemantics.test_face_contact_counts_but_zero_volume) ... ok
+test_nested_volume_exact (test_semantics.TestClosedIntervalSemantics.test_nested_volume_exact) ... ok
+test_overflow_p3_exact_128bit (test_semantics.TestClosedIntervalSemantics.test_overflow_p3_exact_128bit) ... ok
+test_reverse_and_aos_load_match (test_semantics.TestClosedIntervalSemantics.test_reverse_and_aos_load_match) ... ok
+test_reverse_query_view_matches (test_semantics.TestClosedIntervalSemantics.test_reverse_query_view_matches) ... ok
+test_counts_and_round_totals (test_semantics.TestDatasetInvariants.test_counts_and_round_totals) ... ok
+test_fence_round_creates_expected_collision (test_semantics.TestDatasetInvariants.test_fence_round_creates_expected_collision) ... ok
+test_main_and_adj_paths_clear_initially (test_semantics.TestDatasetInvariants.test_main_and_adj_paths_clear_initially) ... ok
+test_gate_precedence_and_trigger_seal (test_semantics.TestDispatchSeal.test_gate_precedence_and_trigger_seal) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.198s
+
+OK
+
+################################################################
+# Step 3/3: three verification tracks
+################################################################
+
+########## TRACK precision: verify_precision.py ##########
+== Track 1: precision / 128-bit / views / round residue ==
+  engine: wengine 1.0.0 (C++17 BVH/SoA, __int128 exact volume)
+  -- P1 native C++ self test --
+  [PASS] native_cpp_selftest — we_selftest rc=0
+  [PASS] initial_load_36000 — count=36000 version=1
+  [PASS] round_1_inbound_wave_1_add_120 — v=2 count=36120/36120 dump=exact oracle_mismatch=0
+  [PASS] round_2_outbound_wave_1_remove_120 — v=3 count=36000/36000 dump=exact oracle_mismatch=0
+  [PASS] round_3_overwidth_expand_update_10 — v=4 count=36000/36000 dump=exact oracle_mismatch=0
+  [PASS] round_4_inbound_wave_2_add_160 — v=5 count=36160/36160 dump=exact oracle_mismatch=0
+  [PASS] round_5_outbound_wave_2_remove_160 — v=6 count=36000/36000 dump=exact oracle_mismatch=0
+  [PASS] round_6_maintenance_fence_a01_add_8_ — v=7 count=36008/36008 dump=exact oracle_mismatch=0
+  [PASS] round_7_inbound_wave_3_add_90 — v=8 count=36098/36098 dump=exact oracle_mismatch=0
+  [PASS] round_8_outbound_wave_3_remove_90_pl — v=9 count=36008/36008 dump=exact oracle_mismatch=0
+  [PASS] P2_eight_round_add_delete_no_residue — all dumps exactly equal Python expected active sets
+  [PASS] P3_per_round_python_oracle — 128 round-query comparisons
+  [PASS] final_active_count_36008 — final=36008
+  [PASS] P4_edge_contact_plane_face — 4 cases vs oracle+hard+reverse
+  [PASS] P4_edge_nested_envelopes — 2 cases vs oracle+hard+reverse
+  [PASS] P4_edge_empty_aisle — 1 cases vs oracle+hard+reverse
+  [PASS] P4_edge_int128_overflow_positive_P3 — 1 cases vs oracle+hard+reverse
+  [PASS] P4_edge_int128_overflow_symmetric_2P_cubed — 1 cases vs oracle+hard+reverse
+  [PASS] P4_zero_volume_plane_nested_overflow — contact volume 0 still counted; P^3 exact in 128-bit
+  [PASS] P5_full_14k_forward_vs_reverse_query_view — mismatches=0 fwd_batch_ms=19.07 rev_batch_ms=18.43
+  [PASS] P5b_final_state_curated_python_oracle_160 — queries=160 mismatches=0
+  [PASS] P6_obstacle_slice_orientations_full_14k — reverse_soa:mismatch=0; aos_matrix:mismatch=0; reverse_aos_matrix:mismatch=0
+== precision track PASS (0.961s, report -> /workspace/data/precision_report.json) ==
+== wengine built-in self test ==
+  [PASS] random BVH==brute (3000 queries x 4000 boxes)
+  [PASS] face/plane contact counted with zero volume -- count=1 lv=5 id=2 vol=0
+  [PASS] zero-thickness query on box face
+  [PASS] nested envelopes exact cumulative volume -- count=2 lv=4 id=2 vol=1001000000 (expect 1001000000)
+  [PASS] empty aisle/void returns zero
+  [PASS] 128-bit volume defeats int64 multiply overflow -- exact=27000000000000000000000000000 vol_hi=1463672932 vol_lo=15779916469803941888 naive_i64=-2666827603905609728 (negative => wrapped)
+  [PASS] reverse negative-stride load matches forward
+== self test OK (0 failures) ==
+
+[run_all] track 'precision' -> PASS (1.0s, rc=0)
+
+########## TRACK business: verify_business.py ##########
+== Track 2: dispatch linkage & sealed orders (SQLite) ==
+  [PASS] B1_normal_before_upgrade A01 clear at topology v1 -> normal run: CRN-A01-0001 -> DISPATCH_RUN (allowed=True)
+  fence evidence: v6 main count=0 (old topology misses); v7 main=Result(count=4, max_level=5, min_id=50001, volume=156000000)
+  [PASS] B2_fence_collision_abort v7 high-risk fence -> collision abort flip: CRN-A01-0002 -> COLLISION_ABORT (allowed=False)
+  [PASS] B3_estop_lockout collision unchanged + estop only -> estop locked: CRN-A01-0003 -> ESTOP_LOCKED (allowed=False)
+  [PASS] B4_overload_reject collision unchanged + load over-limit only -> overload reject: CRN-A01-0004 -> OVERLOAD_REJECT (allowed=False)
+  [PASS] B5_adjacent_aisle_run A02 obstacle-free + signals ready -> dispatch run: CRN-A02-0001 -> DISPATCH_RUN (allowed=True)
+  [PASS] B6_missing_safety_approval clear path but no officer permit -> no approval: CRN-A02-0002 -> NO_SAFETY_APPROVAL (allowed=False)
+  [PASS] B7_stale_topology_control old v6 snapshot misses fence but version gate fails closed: CRN-A01-STALE-V6 -> STALE_TOPOLOGY_REJECT (allowed=False)
+  [PASS] B8a UPDATE sealed: IntegrityError: orders are sealed by instruction number: UPDATE forbidden
+  [PASS] B8b DELETE sealed: IntegrityError: orders are sealed by instruction number: DELETE forbidden
+  [PASS] B8c raw connection UPDATE blocked: IntegrityError: orders are sealed by instruction number: UPDATE forbidden
+  [PASS] B8d duplicate order_no rejected
+  [PASS] B8e hash chain verified (7 orders)
+  [PASS] B8f CRN-A01-0001 unchanged
+  [PASS] B8g single SQLite file: ['dispatch.db']
+== business track PASS (report -> /workspace/data/business_report.json) ==
+
+[run_all] track 'business' -> PASS (0.1s, rc=0)
+
+########## TRACK performance: bench_perf.py ##########
+  -- pass 1/5 --
+     build=30.4ms change=31.9ms qFwd=20.2ms qRev=20.6ms db=17.6ms rss=54.9MB
+     per-query p50/p99/max (us): fwd 0.38/1.58/12.62 | rev 0.38/1.62/14.12
+  -- pass 2/5 --
+     build=28.0ms change=31.6ms qFwd=18.7ms qRev=18.7ms db=19.3ms rss=59.2MB
+     per-query p50/p99/max (us): fwd 0.38/1.58/7.75 | rev 0.33/1.50/14.25
+  -- pass 3/5 --
+     build=28.0ms change=30.9ms qFwd=18.0ms qRev=23.9ms db=19.1ms rss=61.2MB
+     per-query p50/p99/max (us): fwd 0.33/1.54/22.92 | rev 0.38/1.50/17.67
+  -- pass 4/5 --
+     build=26.5ms change=31.3ms qFwd=17.9ms qRev=23.5ms db=21.7ms rss=63.0MB
+     per-query p50/p99/max (us): fwd 0.38/1.50/10.96 | rev 0.33/1.46/26.21
+  -- pass 5/5 --
+     build=28.9ms change=32.5ms qFwd=19.7ms qRev=26.4ms db=22.4ms rss=63.7MB
+     per-query p50/p99/max (us): fwd 0.38/1.75/17.25 | rev 0.38/1.79/19.29
+  -- pure-Python brute-force baseline (128 spread queries) --
+     baseline median=1.3454ms/query p99=1.7482ms projected 14k=18.836s
+  -- aggregate (median over 5 passes) --
+     build(tree) 28.028 ms | change 31.558 ms | query fwd 18.723 ms / rev 23.53 ms | db 19.308 ms
+     native per-query p50/p99/worst-max (ms): fwd 0.0004/0.0016/0.0229 | rev 0.0004/0.0015/0.0262
+     marshalling-inclusive one-shot p50/p99/worst (ms): 0.005/0.0335/5.5978
+     speedup vs pure-script baseline: 269x (marshalled FFI boundary), 3587x (native BVH) [need >=50x]
+     peak RSS 63.7 MiB [limit 128]
+     [PASS] gate per_view_p99_and_max_under_0_1s
+     [PASS] gate full_batch_under_0_1s
+     [PASS] gate speedup_ge_50_vs_python_baseline
+     [PASS] gate peak_rss_under_128MiB
+     [PASS] gate dual_view_identical_all_passes
+     [PASS] gate no_full_table_scan
+== performance track PASS (report -> /workspace/data/perf_report.json) ==
+
+[run_all] track 'performance' -> PASS (1.3s, rc=0)
+
+========================================================================
+FINAL VERDICT
+  precision    PASS  (0.99s)
+  business     PASS  (0.14s)
+  performance  PASS  (1.32s)
+========================================================================
+OVERALL: PASS
+aggregate report: /workspace/data/full_report.json

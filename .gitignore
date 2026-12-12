@@ -1,0 +1,17 @@
+# Compiled artifacts
+build/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# SQLite transient files (the .db files themselves are kept as evidence)
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+
+# Editor / OS
+.DS_Store
+*.swp

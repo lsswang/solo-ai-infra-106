@@ -1,0 +1,7 @@
+{
+  "cold_build_seconds": 1.196,
+  "compiler": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+  "platform": "Linux-6.8.0-100-generic-aarch64-with-glibc2.36",
+  "machine": "aarch64",
+  "library": "build/libwengine.so"
+}

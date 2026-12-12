@@ -1,0 +1,25 @@
+{
+  "started": "2026-12-12T02:04:59",
+  "tracks": {
+    "precision": {
+      "returncode": 0,
+      "all_pass": true,
+      "elapsed_s": 0.96,
+      "report": "/workspace/data/precision_report.json"
+    },
+    "business": {
+      "returncode": 0,
+      "all_pass": true,
+      "elapsed_s": 0.13,
+      "report": "/workspace/data/business_report.json"
+    },
+    "performance": {
+      "returncode": 0,
+      "all_pass": true,
+      "elapsed_s": 1.2,
+      "report": "/workspace/data/perf_report.json"
+    }
+  },
+  "overall_pass": true,
+  "finished": "2026-12-12T02:05:01"
+}

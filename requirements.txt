@@ -1,0 +1,8 @@
+# This project has NO third-party Python dependencies.
+#
+# Python: 3.11+ (uses only the standard library: ctypes, sqlite3, hashlib,
+#          json, unittest, resource, ...).
+# Native build: g++ >= 10 or clang++ with C++17 and __int128 support
+#          (verified: g++ 12.2.0 on Debian 12 / aarch64).
+#
+# Build and verify with:  bash run_all.sh
